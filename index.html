@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detinea — Single-file React App</title>
+
+  <!-- Tailwind CDN (play) for quick styling without a build step -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fallback styles for very small screens -->
+  <style>
+    body { background: linear-gradient(180deg,#fbfbff 0%, #fff 100%); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + ReactDOM UMD builds -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- React Router DOM UMD -->
+  <script src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.development.js"></script>
+
+  <!-- Babel for in-browser JSX compilation (development only; for quick static hosting) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- App (single-file). Using HashRouter so routes work on static hosts without server-side routing config -->
+  <script type="text/babel">
+    const { HashRouter: Router, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+    const GradientCard = ({ children, className = "" }) => (
+      <div className={`rounded-2xl shadow-md p-6 bg-gradient-to-br from-purple-300 via-purple-200 to-purple-400 ${className}`}>
+        {children}
+      </div>
+    );
+
+    const Header = () => (
+      <header className="w-full py-4 px-6 flex items-center justify-between bg-white/60 backdrop-blur sticky top-0 z-40">
+        <Link to="/" className="text-2xl font-extrabold">Detinea</Link>
+        <nav className="space-x-4 hidden md:flex">
+          <Link to="/services" className="px-3 py-1 rounded-lg hover:bg-gray-100">Services</Link>
+          <Link to="/team" className="px-3 py-1 rounded-lg hover:bg-gray-100">Team</Link>
+          <Link to="/projects" className="px-3 py-1 rounded-lg hover:bg-gray-100">Projects</Link>
+          <Link to="/contact" className="px-3 py-1 rounded-lg hover:bg-gray-100">Contact</Link>
+        </nav>
+        <div className="flex items-center gap-3">
+          <Link to="/login" className="text-sm px-3 py-1 border rounded-lg">Login</Link>
+          <button className="hidden md:inline-block px-4 py-2 bg-black text-white rounded-lg">Get Started</button>
+          <button className="md:hidden p-2">☰</button>
+        </div>
+      </header>
+    );
+
+    const Footer = () => (
+      <footer className="w-full mt-12 py-8 bg-white/60 text-sm text-center">
+        <div>© {new Date().getFullYear()} Detinea — Crafted with 💜</div>
+      </footer>
+    );
+
+    const PageShell = ({ title, subtitle, children }) => (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1 max-w-6xl mx-auto p-6">
+          <section className="mb-8">
+            <h1 className="text-3xl md:text-4xl font-extrabold mb-2">{title}</h1>
+            {subtitle && <p className="text-gray-600">{subtitle}</p>}
+          </section>
+
+          <section className="space-y-6">{children}</section>
+        </main>
+        <Footer />
+      </div>
+    );
+
+    const Home = () => (
+      <PageShell title="Welcome To Our Company" subtitle="We design digital experiences with purple flair.">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <GradientCard className="col-span-2 p-10">
+            <h2 className="text-2xl font-bold mb-2">Detinea — Creative Digital Agency</h2>
+            <p className="mb-4">We craft delightful products for web and mobile. From research to delivery, we handle everything.</p>
+            <div className="flex gap-3">
+              <Link to="/services" className="px-4 py-2 bg-white rounded-lg shadow">View Services</Link>
+              <Link to="/contact" className="px-4 py-2 border rounded-lg">Get in Touch</Link>
+            </div>
+          </GradientCard>
+
+          <div className="space-y-4">
+            <div className="rounded-2xl border p-4">
+              <h3 className="font-semibold">51+</h3>
+              <p className="text-xs text-gray-500">Projects</p>
+            </div>
+            <div className="rounded-2xl border p-4">
+              <h3 className="font-semibold">9.2</h3>
+              <p className="text-xs text-gray-500">Average Rating</p>
+            </div>
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const Mission = () => (
+      <PageShell title="Mission & Vision" subtitle="Making the complex simple and the future accessible.">
+        <div className="grid md:grid-cols-2 gap-6">
+          <GradientCard>
+            <h3 className="font-bold">Mission</h3>
+            <p className="mt-2">Deliver delightful digital experiences that empower people and businesses.</p>
+          </GradientCard>
+          <GradientCard>
+            <h3 className="font-bold">Vision</h3>
+            <p className="mt-2">To be the go-to partner for companies seeking elegant product design and engineering.</p>
+          </GradientCard>
+        </div>
+      </PageShell>
+    );
+
+    const CompanyValues = () => (
+      <PageShell title="Company Values" subtitle="What drives our decisions and behavior.">
+        <div className="grid md:grid-cols-3 gap-6">
+          <GradientCard>
+            <h4 className="font-semibold">Integrity</h4>
+            <p className="text-sm mt-1">We act honestly and transparently.</p>
+          </GradientCard>
+          <GradientCard>
+            <h4 className="font-semibold">Craft</h4>
+            <p className="text-sm mt-1">Attention to detail in everything we build.</p>
+          </GradientCard>
+          <GradientCard>
+            <h4 className="font-semibold">People</h4>
+            <p className="text-sm mt-1">Our team and customers come first.</p>
+          </GradientCard>
+        </div>
+      </PageShell>
+    );
+
+    const MeetCEO = () => (
+      <PageShell title="Meet Our CEO" subtitle="Leadership with empathy and focus.">
+        <div className="md:flex gap-6 items-center">
+          <div className="w-full md:w-1/3">
+            <div className="rounded-2xl overflow-hidden shadow"><img alt="CEO" src="https://placehold.co/600x400?text=CEO" /></div>
+          </div>
+          <div className="flex-1">
+            <h3 className="text-xl font-bold">Aisha Rahma</h3>
+            <p className="mt-3 text-gray-600">Aisha leads product and design. She believes design is a tool for progress.</p>
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const Team = () => (
+      <PageShell title="Our Superior Team" subtitle="Talented people behind our projects.">
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1,2,3].map((i)=> (
+            <div key={i} className="p-4 border rounded-2xl text-center">
+              <img alt={`member-${i}`} src={`https://placehold.co/200x200?text=Photo+${i}`} className="mx-auto rounded-full mb-3" />
+              <h4 className="font-semibold">Member {i}</h4>
+              <p className="text-xs text-gray-500">Role</p>
+            </div>
+          ))}
+        </div>
+      </PageShell>
+    );
+
+    const Problem = () => (
+      <PageShell title="Our Problem" subtitle="What we observed in the market.">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <h4 className="font-semibold">Pain points</h4>
+            <ul className="mt-3 space-y-2 text-gray-600 list-disc list-inside">
+              <li>Fragmented user experiences</li>
+              <li>Poor performance on mobile</li>
+              <li>Complex onboarding flows</li>
+            </ul>
+          </div>
+          <GradientCard>
+            <h4 className="font-semibold">Impact</h4>
+            <p className="mt-2">These problems cost customers time and decrease conversion.</p>
+          </GradientCard>
+        </div>
+      </PageShell>
+    );
+
+    const Solution = () => (
+      <PageShell title="Our Solution" subtitle="How we solve the problem.">
+        <div className="grid md:grid-cols-3 gap-6">
+          <GradientCard>
+            <h5 className="font-semibold">Design System</h5>
+            <p className="text-sm mt-1">Reusable components to speed delivery.</p>
+          </GradientCard>
+          <GradientCard>
+            <h5 className="font-semibold">Performance</h5>
+            <p className="text-sm mt-1">Optimized for fast loading across networks.</p>
+          </GradientCard>
+          <GradientCard>
+            <h5 className="font-semibold">Onboarding</h5>
+            <p className="text-sm mt-1">Progressive flows with in-app help.</p>
+          </GradientCard>
+        </div>
+      </PageShell>
+    );
+
+    const Services = () => (
+      <PageShell title="Our Services" subtitle="What we can do for you.">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-4">
+            <GradientCard>
+              <h5 className="font-bold">Product Design</h5>
+              <p className="text-sm mt-1">UX research, IA, visual design.</p>
+            </GradientCard>
+            <GradientCard>
+              <h5 className="font-bold">Engineering</h5>
+              <p className="text-sm mt-1">Web & mobile development, APIs.</p>
+            </GradientCard>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-2">Service Highlights</h4>
+            <div className="border rounded-2xl p-4">
+              <p className="text-sm">Fast prototypes, validated with real users.</p>
+            </div>
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const ServiceDetail = () => (
+      <PageShell title="About Our Service" subtitle="Deep dive into a specific offering.">
+        <div className="md:flex gap-6">
+          <div className="md:w-1/2">
+            <img alt="service" src="https://placehold.co/800x500?text=Service+Art" className="rounded-2xl shadow" />
+          </div>
+          <div className="flex-1">
+            <h3 className="font-bold">Product Design — End to End</h3>
+            <p className="mt-3 text-gray-600">From discovery to launch — research, prototype, and polish.</p>
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const ServicesCategory = () => (
+      <PageShell title="Services Category" subtitle="Organized offerings for quick browsing.">
+        <div className="grid md:grid-cols-3 gap-6">
+          {['Design','Engineering','Strategy'].map((s) => (
+            <div key={s} className="p-4 border rounded-2xl">
+              <h4 className="font-semibold">{s}</h4>
+              <p className="text-sm mt-1 text-gray-600">Short description of {s} services.</p>
+            </div>
+          ))}
+        </div>
+      </PageShell>
+    );
+
+    const Market = () => (
+      <PageShell title="Market Exposure" subtitle="Where our clients are located.">
+        <div className="md:flex gap-6 items-start">
+          <div className="md:w-1/2 border rounded-2xl p-6">
+            <h4 className="font-semibold">Global Presence</h4>
+            <p className="text-sm text-gray-600 mt-2">We work with clients across EMEA, APAC, and the Americas.</p>
+          </div>
+          <div className="flex-1">
+            <img alt="world" src="https://placehold.co/600x300?text=Map" className="rounded-2xl shadow" />
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const Journey = () => (
+      <PageShell title="Company Journey" subtitle="Milestones and timeline.">
+        <div className="space-y-4">
+          <div className="p-4 border rounded-lg">2018 — Founded</div>
+          <div className="p-4 border rounded-lg">2020 — First 100 projects</div>
+          <div className="p-4 border rounded-lg">2023 — Expanded team</div>
+        </div>
+      </PageShell>
+    );
+
+    const Growth = () => (
+      <PageShell title="Growth Chart" subtitle="KPIs and progress metrics.">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-2xl p-4 border">
+            <h4 className="font-semibold">503k Visits</h4>
+            <p className="text-sm text-gray-600">1.4% conversion rate</p>
+          </div>
+          <div className="rounded-2xl p-4 border">
+            <h4 className="font-semibold">Revenue</h4>
+            <p className="text-sm text-gray-600">Up 24% YoY</p>
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const Awards = () => (
+      <PageShell title="Awards & Recognition" subtitle="Some of the honors we've received.">
+        <div className="grid md:grid-cols-3 gap-6">
+          {["Best Design 2022","Fastest Growing 2023","Top Startup 2024"].map((a)=> (
+            <div key={a} className="p-4 border rounded-2xl text-center">{a}</div>
+          ))}
+        </div>
+      </PageShell>
+    );
+
+    const Comparison = () => (
+      <PageShell title="Comparison Chart" subtitle="How we compare to alternatives.">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="p-4 border rounded-2xl">
+            <h4 className="font-semibold">Features</h4>
+            <p className="text-sm text-gray-600">Better design, faster delivery.</p>
+          </div>
+          <div className="p-4 border rounded-2xl">
+            <h4 className="font-semibold">Metrics</h4>
+            <p className="text-sm text-gray-600">51+ projects, 9.2 rating</p>
+          </div>
+        </div>
+      </PageShell>
+    );
+
+    const SWOT = () => (
+      <PageShell title="SWOT" subtitle="Strengths, Weaknesses, Opportunities, Threats.">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="p-4 border rounded-2xl">Strengths: Design, Team</div>
+          <div className="p-4 border rounded-2xl">Weaknesses: Size</div>
+          <div className="p-4 border rounded-2xl">Opportunities: New markets</div>
+          <div className="p-4 border rounded-2xl">Threats: Competition</div>
+        </div>
+      </PageShell>
+    );
+
+    const Projects = () => (
+      <PageShell title="20,253 Projects Completed" subtitle="A selection of recent work.">
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1,2,3,4,5,6].map((i)=> (
+            <div key={i} className="rounded-2xl overflow-hidden shadow"><img alt={`p${i}`} src={`https://placehold.co/600x400?text=Project+${i}`} /></div>
+          ))}
+        </div>
+      </PageShell>
+    );
+
+    const Contact = () => {
+      const navigate = useNavigate();
+      return (
+        <PageShell title="Get In Touch" subtitle="We'd love to hear about your project.">
+          <div className="md:flex gap-6">
+            <form className="flex-1 space-y-4" onSubmit={(e)=>{e.preventDefault(); navigate('/thank-you');}}>
+              <input required className="w-full p-3 border rounded-lg" placeholder="Your name" />
+              <input required className="w-full p-3 border rounded-lg" placeholder="Email" type="email" />
+              <textarea required className="w-full p-3 border rounded-lg" placeholder="Tell us about the project" rows={6} />
+              <button className="px-6 py-3 bg-black text-white rounded-lg">Send Message</button>
+            </form>
+            <div className="md:w-1/3">
+              <div className="p-4 border rounded-2xl">
+                <h4 className="font-semibold">Contact Info</h4>
+                <p className="text-sm text-gray-600 mt-2">hello@detinea.example</p>
+                <p className="text-sm text-gray-600">+62 812 3456 7890</p>
+              </div>
+            </div>
+          </div>
+        </PageShell>
+      );
+    };
+
+    const ThankYou = () => (
+      <PageShell title="Thank You" subtitle="We received your message and will reply soon.">
+        <div className="rounded-2xl p-8 border text-center">
+          <h3 className="text-xl font-bold">Thanks!</h3>
+          <p className="mt-2 text-gray-600">We'll be in touch within 1-2 business days.</p>
+          <Link to="/" className="inline-block mt-4 px-4 py-2 border rounded-lg">Back to Home</Link>
+        </div>
+      </PageShell>
+    );
+
+    const Login = () => (
+      <PageShell title="Login" subtitle="Sign in to manage your account.">
+        <div className="max-w-md mx-auto">
+          <form className="space-y-4">
+            <input className="w-full p-3 border rounded-lg" placeholder="Email" type="email" />
+            <input className="w-full p-3 border rounded-lg" placeholder="Password" type="password" />
+            <button className="w-full px-4 py-3 bg-black text-white rounded-lg">Sign In</button>
+          </form>
+        </div>
+      </PageShell>
+    );
+
+    function App(){
+      return (
+        <Router>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/mission" element={<Mission />} />
+            <Route path="/values" element={<CompanyValues />} />
+            <Route path="/ceo" element={<MeetCEO />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/problem" element={<Problem />} />
+            <Route path="/solution" element={<Solution />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/service-detail" element={<ServiceDetail />} />
+            <Route path="/services-category" element={<ServicesCategory />} />
+            <Route path="/market" element={<Market />} />
+            <Route path="/journey" element={<Journey />} />
+            <Route path="/growth" element={<Growth />} />
+            <Route path="/awards" element={<Awards />} />
+            <Route path="/comparison" element={<Comparison />} />
+            <Route path="/swot" element={<SWOT />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/thank-you" element={<ThankYou />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </Router>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+  <noscript>
+    <div class="p-6 max-w-2xl mx-auto mt-12 bg-red-50 text-red-800 rounded-lg">
+      Javascript is required to run this site. Please enable JavaScript in your browser.
+    </div>
+  </noscript>
+</body>
+</html>
